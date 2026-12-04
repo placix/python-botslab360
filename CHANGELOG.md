@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.7.6
+
+### Status recovery
+
+- Added optional `total_timeout` for an end-to-end status deadline, including
+  time waiting for serialization, push setup, HTTP, and recovery.
+- Recover from selected registration, push-read, socket, temporary DNS, and
+  HTTP 502/503/504 failures. Each request is limited to three status attempts
+  with bounded backoff and fresh push connections where applicable.
+- Honor valid Retry-After on HTTP 429 or 503 across status calls on the same
+  client. During an active cooldown later status calls fail without push or
+  HTTP traffic.
+- Include safe DEBUG diagnostics for recovery decisions and cleanup. Robot
+  control commands receive no additional retries.
+
+### Compatibility
+
+- Python 3.10 or later. Package dependencies are unchanged.
+- The existing `timeout` still limits the wait for the matching status push.
+  Automatic transport retries require `total_timeout`. A known Retry-After
+  cooldown also applies to status calls without an explicit budget.
+
+### Production beta results
+
+Home Assistant recorded 1,822 successful status queries out of 1,822 on
+`0.7.6b3` from December 3 to 4, 2026. All six observed push registration
+timeouts recovered on the first retry. Median query duration was 2.003
+seconds, with no exhausted budgets or observed backlog. TCP, DNS, HTTP
+gateway, and Retry-After recovery were covered by automated regression tests
+and were not exercised in this observation window.
+
 ## 0.7.6-beta.3
 
 This prerelease extends opt-in recovery for robot status requests.

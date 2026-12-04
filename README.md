@@ -257,8 +257,8 @@ or 90 seconds with two. A 120-second deadline leaves about 89 seconds after a
 The reserve is an admission check for the configured waits, not a prediction
 of how long a successful attempt will take.
 
-For a controlled Home Assistant trial, 125 seconds per robot covers that
-observed failure range with either profile count. An earlier profile fallback
+Home Assistant uses 125 seconds per robot, which covers that observed
+failure range with either profile count. An earlier profile fallback
 on the first attempt can still use up the margin. Home Assistant schedules
 its regular poll roughly one interval after the previous refresh finishes.
 With a 60-second interval, a refresh using the full 125-second budget can
